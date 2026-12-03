@@ -6,10 +6,13 @@ GhostFleet connects AI agents running on your machine with remote model APIs and
 Its local coordination layer routes Work Orders, tracks budgets and quotas, requests human approval,
 and brings execution results back for independent verification and traceable evidence.
 
-- **Local agent entry points**: Kiro, Cursor, Codex and Claude Code can connect as MCP clients to
-  submit and watch Work Orders through one local server.
+- **Local agent entry points**: one MCP server lets clients submit and watch Work Orders.
+  Kiro CLI is demonstrated in the live workflow; setup instructions cover Kiro, Cursor and Codex.
   SDK tests cover Kiro, Codex and Antigravity configuration patterns; native client use is not
   established by those tests. A local agent client does not imply its model runs locally.
+- **Development and review**: Kiro, Cursor, Codex and Antigravity participated in development or
+  review. Antigravity's review participation is distinct from native MCP execution validation.
+  Claude Code was not used or tested in this project.
 - **Remote model pool**: NVIDIA Build and Cloudflare Workers AI adapters provide patch proposals
   and advisory reviews, using your own accounts and available quotas.
 - **Remote computer pool**: Simular Box and InstaBox adapters apply the approved patch and run tests
@@ -35,7 +38,7 @@ Local agent → GhostFleet MCP → remote model proposal → human approval
 | Who | What they may do |
 | --- | --- |
 | Model | Propose a patch; give an advisory review after the verdict |
-| Agent (Kiro, Cursor, Codex, Claude Code) | Submit a Work Order; read its status |
+| MCP agent client | Submit a Work Order; read its status |
 | Human | Approve or reject the exact patch, in the pdx-local-ai Task Harness |
 | Computer | Apply and run the patch once; its report is advisory |
 | GhostFleet verifier | Re-run the tests in a key-free subprocess and measure the patch |
@@ -92,7 +95,7 @@ quotas and rate limits are managed by each provider and may change without notic
    After GhostFleet submits its report, inspect the parent task's actual state. The host may
    verify it as `succeeded` or require operator review (`needs_review`); submission alone is not success.
 
-## Use it from Kiro, Cursor, Codex or Claude Code
+## Use it from Kiro, Cursor or Codex
 
 The MCP server exposes `submit_work_order`, `get_status`, `list_providers` and `get_quota`.
 It has no approval tool. In live mode every Work Order waits for a human.
