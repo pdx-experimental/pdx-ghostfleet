@@ -70,6 +70,9 @@ def test_simular_submit_writes_job_files_and_no_secret(tmp_path):
     computer.submit(ComputerJob("repo", "HEAD", "a" * 64, "python -m pytest -q"), b"--- a\n+++ b\n", KEY)
     job_dir = f"/workspace/ghostfleet/{KEY}"
     assert set(box.files) == {f"{job_dir}/repo.tgz.b64", f"{job_dir}/patch.diff", f"{job_dir}/run.sh"}
+    launch = next(args["command"] for name, args in box.calls if name == "shell")
+    assert "setsid -f nohup bash run.sh" in launch
+    assert "< /dev/null && echo started" in launch  # acknowledge only after detaching
     assert "python3 -m pytest -q" in box.files[f"{job_dir}/run.sh"]
     snapshot = base64.b64decode(box.files[f"{job_dir}/repo.tgz.b64"])
     assert names_in(snapshot) == {"pkg/calc.py"}

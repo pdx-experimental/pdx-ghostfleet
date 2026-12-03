@@ -47,8 +47,10 @@ class SimularBoxComputer:
             await call("write_file", {"path": f"{job_dir}/repo.tgz.b64", "content": snapshot})
             await call("write_file", {"path": f"{job_dir}/patch.diff", "content": patch.decode("utf-8")})
             await call("write_file", {"path": f"{job_dir}/run.sh", "content": script})
+            # Finish the launcher in the foreground after it has detached the runner.
+            # A plain nohup/background chain can be killed with the MCP shell session.
             await call("shell", {"command": f"cd {job_dir} && base64 -d repo.tgz.b64 > repo.tgz && "
-                                            "nohup bash run.sh > runner.log 2>&1 < /dev/null & echo started",
+                                            "setsid -f nohup bash run.sh > runner.log 2>&1 < /dev/null && echo started",
                                  "timeout_s": 60})
 
         self._run(run)
