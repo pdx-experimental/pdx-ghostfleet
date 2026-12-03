@@ -1,18 +1,33 @@
 # PDX GhostFleet
 
-**One task. Many models, agents, and computers. One verifiable result.**
+**Local agents. Remote models and computers. One verifiable workflow.**
 
-GhostFleet takes a Work Order — "fix the failing tests in this repo without touching the tests" —
-and runs it across three kinds of resources:
+GhostFleet connects AI agents running on your machine with remote model APIs and cloud computers.
+Its local coordination layer routes Work Orders, tracks budgets and quotas, requests human approval,
+and brings execution results back for independent verification and traceable evidence.
 
-- **Model pool**: free AI APIs (NVIDIA Build, Cloudflare Workers AI) propose and review the patch.
-- **Agent entry points**: Kiro, Codex or Claude Code submit and watch Work Orders through one MCP server.
-  Kiro, Codex (SDK) and Antigravity all passed contract tests against the same offline server.
-- **Computer pool**: cloud Linux computers (Simular Box, InstaBox) apply the patch and run the tests.
+- **Local agent entry points**: MCP clients submit and watch Work Orders through one local server.
+  SDK tests cover Kiro, Codex and Antigravity configuration patterns; native client use is not
+  established by those tests. A local agent client does not imply its model runs locally.
+- **Remote model pool**: NVIDIA Build and Cloudflare Workers AI adapters provide patch proposals
+  and advisory reviews, using your own accounts and available quotas.
+- **Remote computer pool**: Simular Box and InstaBox adapters apply the approved patch and run tests
+  on cloud Linux computers.
+- **Local control and verification**: pdx-local-ai handles human approval; GhostFleet independently
+  re-runs tests, the ProDocuX Kernel judges measured evidence, and the PDX Artifact Engine records
+  execution state, recovery and receipts.
 
-A person approves the exact patch before any computer runs it. If GhostFleet crashes after the computer
-accepts the job, it recovers by querying the computer, never by sending the job again. Success is never a
-model's opinion: GhostFleet re-runs the tests itself, and the ProDocuX Kernel judges the measured evidence.
+The hackathon demo makes that collaboration concrete: **fix failing tests in a trusted synthetic
+repository without changing the tests**. This is the implemented workflow, not a claim of arbitrary
+task automation. In live mode, a person approves the patch before remote execution. If GhostFleet
+crashes after the computer accepts the job, it recovers by querying that job rather than submitting
+it again. A model's recommendation or a cloud worker's report alone cannot establish success.
+
+```text
+Local agent → GhostFleet MCP → remote model proposal → human approval
+                         → cloud computer execution → local verification
+                         → Kernel verdict + Engine receipt → result to agent
+```
 
 ## How success is decided
 
