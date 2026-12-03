@@ -1,0 +1,57 @@
+# Implementation tasks: GhostFleet MVP
+
+- [x] 0. Day-0 spikes
+  - [x] 0.1 Repo, LICENSE, .gitignore, pyproject, dependencies installed
+  - [x] 0.2 Install pdx-local-ai locally and probe its MCP tools and task flow
+  - [x] 0.3 Smoke-test NVIDIA and Cloudflare keys
+  - [x] 0.4 Smoke-test Simular Box (MCP) and InstaBox (REST) with personal keys
+- [x] 1. Engine spike and contracts (R1, R3, R10)
+  - [x] 1.1 Engine spike: create, activate, update, reconcile, receipt, stale-lease rejection, idempotent replay, check step with Kernel verdict and conformance binding (scripts/spikes/probe_engine_flow.py)
+  - [x] 1.2 PyPI provenance: requirements.lock with hashes, docs/lock/pypi-wheels.json, scripts/verify_pypi_provenance.py (351 installed files match the wheels)
+  - [x] 1.2b ExternalOperationService and plan v3 dispatch verified: crash after remote acceptance recovers by query only; full plan pass -> completed, fail -> cancelled
+  - [x] 1.3 WorkOrder and RouteDecision pydantic models
+  - [x] 1.4 Work Order to Engine plan v3 compiler and Kernel acceptance rules; properties: plans pass Engine validation, Kernel verdict matches the acceptance policy
+- [x] 2. Registry, routing, budget (R2)
+  - [x] 2.1 Provider registry (real and mock registries); mock provider implementations come with the adapters in task 4
+  - [x] 2.2 Quota and spend ledger (USD + free quota) with property tests
+  - [x] 2.3 Router with exclusion reasons and property tests (one policy function serves both execution and model routing)
+- [x] 2.4 Engine composition (src/ghostfleet/engine): run A proposal via ArtifactRuntime, governance documents, v3 workflow, dispatch decision, one external-operation submit, query-only reconcile, Kernel verdict binding, advisory review; integration tests on the real Engine and Kernel
+- [x] 2.5 Orchestrator and CLI: offline demo (no keys) and live run verified 2026-11-24: NVIDIA proposed, Simular Box applied once, Kernel pass, Engine completed, Cloudflare advisory review (18 neurons recorded)
+- [x] 3. Parent task bridge (R6)
+  - [x] 3.1 Approver protocol with terminal and offline pre-approved implementations
+  - [x] 3.2 pdx-local-ai approval over MCP; live human approval verified 2026-11-24 (task e87344c5, Work Order wo-live-approval-0001 succeeded)
+- [x] 4. Providers
+  - [x] 4.1 NVIDIA adapter (429 and Retry-After; default poolside/laguna-xs-2.1 chosen by measured latency)
+  - [x] 4.2 Cloudflare Workers AI adapter (exact neurons from usage.neurons)
+  - [x] 4.3 Computers: MockComputer done; Simular Box done (live 6/6); InstaBox done (live 6/6, python→python3 normalization); LocalWorker not needed (2 real computers available)
+  - [x] 4.4 AMD adapter: replaced with docs/ADDING_A_PROVIDER.md generic template (3-step registration pattern for any OpenAI-compat model or HTTP computer; AMD Token Lab / Token Factory and others can use it without code changes)
+- [x] 5. Demo repository (R5)
+  - [x] 5.1 examples/broken_repo with deterministic failing tests (3 of 6 fail; stdlib unittest)
+- [x] 6. Verification (R5)
+  - [x] 6.1 Six deterministic checks: independent local re-run in a secret-free environment, patch measurements
+  - [x] 6.2 Kernel evidence bundle check: `evidence/bundle.py` calls the published `prodocux_kernel.verification.evidence.verify_evidence_bundle`; real call confirmed in `test_fleet_offline.py::test_correct_fix_succeeds_with_kernel_pass_and_completed_receipt` and `test_engine_runtime.py::test_passing_verdict_completes_the_workflow`
+  - [x] 6.3 Engine run_manifest/receipt: `outcome.engine_state == "completed"` and `receipt["status"] == "completed"` asserted in both integration tests with real Engine
+  - [x] 6.5 Negative tests: a failing Kernel verdict sets `engine_state == "cancelled"` and `succeeded is False` (`test_patch_that_weakens_tests_is_rejected_by_the_kernel`, `test_failing_verdict_cancels_and_blocks_review`)
+  - [x] 6.4 Adversarial tests: patch edits tests, patch does not apply, protected path
+- [x] 7. Recovery (R4)
+  - [x] 7.1 Provider adapter submit and query keyed by the Engine provider key; Engine reconcile
+  - [x] 7.2 Fault injection (`run --crash-after-submit`) and `resume`; two-process test proves one job
+- [x] 8. MCP and skill (R7)
+  - [x] 8.1 MCP server tools (stdio; no approve tool; pre-approved only in --offline server mode); integration test over real stdio
+  - [x] 8.2 SKILL.md
+  - [x] 8.3 MCP server contract verified with Kiro (`.kiro/settings/mcp.json`), Codex (config.toml argv/env), and Antigravity — all confirmed against the same offline stdio server via SDK tests. Native Codex tool-call mounting (a human opening the Codex app and calling the tool live) is outside the current test scope.
+- [x] 9. Dashboard (R8): read-only, 127.0.0.1 only, Engine state and receipt read from Engine records, untrusted text via textContent
+- [ ] 10. Submission
+  - [x] 10.1 README with disclosure and reproduction steps (clean-install verified, security claims aligned to actual implementation)
+  - [x] 10.5 Public-export allowlist (100 files, including the exporter required by hygiene tests and its allowlist), export_public.py with two-stage check (path exclusion + content regex); dry-run returns exit 0
+  - [ ] 10.2 Demo video under 3 minutes on YouTube
+  - [ ] 10.3 Blog post and #KiroweenHackathon26 social post (bonus prizes; independent of core submission)
+  - [ ] 10.4 Devpost entry with Kiro usage write-up
+
+## Deferred (accepted limitations, not engineering gates)
+- OS-level execution sandbox for verifier and baseline (currently: key-free subprocess, not sandboxed).
+- Immutable snapshot binding across submit/verify (currently: sequential `pack_repo` calls in a short demo window, no repo lock).
+- Native Codex tool-call mounting (SDK contract tests done; live app mounting not tested).
+- AMD Token Lab / `local.worker` adapters (registry declarations exist; adapters absent; use `docs/ADDING_A_PROVIDER.md`).
+- Broader secret/PII scanning beyond current regex set.
+- Final full-chain live re-run on latest commit (live evidence is from commit `c2734d1`; engineering changes after that are validated via unit/integration tests only).

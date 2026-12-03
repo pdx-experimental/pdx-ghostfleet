@@ -1,0 +1,27 @@
+# Local tooling and runtime state (never commit binaries, profiles, or keys)
+.tools/
+.venv/
+.ghostfleet/
+.ghostfleet-offline/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+.env
+.env.*
+*.sqlite
+*.sqlite-journal
+
+# Internal strategy documents (export via allowlist only, never direct git push)
+internal/
+
+# Development spikes and live scripts (not part of the public deliverable)
+scripts/spikes/
+scripts/live/
+
+# NOTE: .kiro/ must stay tracked (Kiroween requirement). Do not ignore it.

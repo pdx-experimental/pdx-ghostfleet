@@ -1,0 +1,130 @@
+# GhostFleet public export allowlist
+# Lines starting with # are comments.
+# Each line is a path relative to the project root that MAY appear in the public repo.
+# Anything not in this list is blocked by scripts/export_public.py.
+#
+# Rules:
+#   - internal/            NEVER (strategy docs, local paths, Devpost drafts)
+#   - scripts/spikes/      NEVER (dev probes)
+#   - scripts/live/        NEVER (live smoke tests)
+#   - .tools/              NEVER (binaries, runtime state, downloaded artifacts)
+#   - .venv/               NEVER
+#   - .ghostfleet/         NEVER (local engine state, approval documents)
+
+# Root config
+.gitignore
+LICENSE
+README.md
+pyproject.toml
+requirements.lock
+public-export.allowlist
+
+# CI and provenance
+docs/lock/pypi-wheels.json
+docs/ADDING_A_PROVIDER.md
+scripts/verify_pypi_provenance.py
+scripts/export_public.py
+scripts/lock_pypi_wheels.py
+scripts/setup_pdx_local.ps1
+scripts/hooks/block_secret_writes.py
+scripts/dev/explain_engine_shape.py
+
+# Kiro workspace config (required by Kiroween)
+.kiro/specs/ghostfleet-mvp/requirements.md
+.kiro/specs/ghostfleet-mvp/design.md
+.kiro/specs/ghostfleet-mvp/tasks.md
+.kiro/steering/product.md
+.kiro/steering/security.md
+.kiro/steering/tech.md
+.kiro/hooks/block-secret-writes.json
+.kiro/hooks/test-on-save.json
+.kiro/agents/verifier-reviewer.json
+
+# Source
+src/ghostfleet/__init__.py
+src/ghostfleet/approval.py
+src/ghostfleet/commands.py
+src/ghostfleet/demo.py
+src/ghostfleet/events.py
+src/ghostfleet/orchestrator.py
+src/ghostfleet/proposal.py
+src/ghostfleet/security.py
+src/ghostfleet/setup.py
+src/ghostfleet/bridges/__init__.py
+src/ghostfleet/bridges/pdx_local.py
+src/ghostfleet/cli/__init__.py
+src/ghostfleet/cli/main.py
+src/ghostfleet/contracts/__init__.py
+src/ghostfleet/contracts/work_order.py
+src/ghostfleet/dashboard/__init__.py
+src/ghostfleet/dashboard/page.py
+src/ghostfleet/dashboard/server.py
+src/ghostfleet/engine/__init__.py
+src/ghostfleet/engine/artifacts.py
+src/ghostfleet/engine/governance.py
+src/ghostfleet/engine/runtime.py
+src/ghostfleet/evidence/__init__.py
+src/ghostfleet/evidence/bundle.py
+src/ghostfleet/evidence/rules.py
+src/ghostfleet/evidence/verifier.py
+src/ghostfleet/mcp_server/__init__.py
+src/ghostfleet/mcp_server/server.py
+src/ghostfleet/planning/__init__.py
+src/ghostfleet/planning/compiler.py
+src/ghostfleet/providers/__init__.py
+src/ghostfleet/providers/base.py
+src/ghostfleet/providers/registry.py
+src/ghostfleet/providers/computers/__init__.py
+src/ghostfleet/providers/computers/faults.py
+src/ghostfleet/providers/computers/instabox.py
+src/ghostfleet/providers/computers/mock.py
+src/ghostfleet/providers/computers/packing.py
+src/ghostfleet/providers/computers/simular_box.py
+src/ghostfleet/providers/models/__init__.py
+src/ghostfleet/providers/models/cloudflare.py
+src/ghostfleet/providers/models/mock.py
+src/ghostfleet/providers/models/nvidia.py
+src/ghostfleet/providers/models/openai_compat.py
+src/ghostfleet/routing/__init__.py
+src/ghostfleet/routing/ledger.py
+src/ghostfleet/routing/router.py
+
+# Examples (package data)
+src/ghostfleet/examples/__init__.py
+src/ghostfleet/examples/broken_repo/__init__.py
+src/ghostfleet/examples/broken_repo/README.md
+src/ghostfleet/examples/broken_repo/invoice/__init__.py
+src/ghostfleet/examples/broken_repo/invoice/totals.py
+src/ghostfleet/examples/broken_repo/tests/__init__.py
+src/ghostfleet/examples/broken_repo/tests/test_totals.py
+
+# Standalone examples folder (top-level, mirrors package data)
+examples/broken_repo/README.md
+examples/broken_repo/invoice/__init__.py
+examples/broken_repo/invoice/totals.py
+examples/broken_repo/tests/__init__.py
+examples/broken_repo/tests/test_totals.py
+
+# MCP config example
+examples/kiro-mcp.json
+
+# Skills
+skills/ghostfleet/SKILL.md
+
+# Tests
+tests/conftest.py
+tests/unit/test_computers.py
+tests/unit/test_ledger.py
+tests/unit/test_models.py
+tests/unit/test_pdx_local_bridge.py
+tests/unit/test_router.py
+tests/unit/test_security.py
+tests/unit/test_verifier.py
+tests/property/test_ledger_properties.py
+tests/property/test_plan_compiler_properties.py
+tests/property/test_router_properties.py
+tests/integration/test_crash_recovery_cli.py
+tests/integration/test_dashboard.py
+tests/integration/test_engine_runtime.py
+tests/integration/test_fleet_offline.py
+tests/integration/test_mcp_server.py

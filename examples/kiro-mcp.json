@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "ghostfleet-offline": {
+      "command": ".venv/Scripts/python.exe",
+      "args": ["-m", "ghostfleet.mcp_server.server", "--offline", "--work-dir", ".ghostfleet-offline"],
+      "env": { "PYTHONPATH": "src" },
+      "disabled": false,
+      "autoApprove": ["list_providers", "get_status", "get_quota"]
+    },
+    "ghostfleet": {
+      "command": ".venv/Scripts/python.exe",
+      "args": ["-m", "ghostfleet.mcp_server.server", "--work-dir", ".ghostfleet"],
+      "env": { "PYTHONPATH": "src" },
+      "disabled": true,
+      "autoApprove": ["list_providers", "get_status", "get_quota"]
+    }
+  }
+}

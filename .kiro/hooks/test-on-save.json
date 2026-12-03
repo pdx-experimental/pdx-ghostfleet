@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run tests on save",
+      "trigger": "PostFileSave",
+      "description": "Runs the test suite whenever a source or test Python file is saved.",
+      "matcher": "(src|tests)[\\\\/].*\\.py$",
+      "action": {
+        "type": "command",
+        "command": ".venv\\Scripts\\python.exe -m pytest -x -q",
+        "timeout": 120
+      }
+    }
+  ]
+}

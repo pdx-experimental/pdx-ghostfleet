@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pdx-ghostfleet"
+version = "0.1.0.dev0"
+description = "Verified AI workforce router: one work order, many models, agents and computers, one verifiable result."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "mcp>=1.2",
+  "httpx>=0.27",
+  "pydantic>=2.7",
+  "rfc8785>=0.1.4",
+  "pdx-artifact-engine==0.3.0a13",
+  "prodocux==0.3.0rc13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6", "ruff>=0.5"]
+
+[project.scripts]
+ghostfleet = "ghostfleet.cli.main:main"
+
+[tool.hatch.build]
+packages = ["src/ghostfleet"]
+exclude = ["src/ghostfleet/ghostfleet"]
+
+[tool.hatch.build.targets.wheel]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["scripts/spikes"]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
