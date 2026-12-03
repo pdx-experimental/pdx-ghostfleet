@@ -4,7 +4,7 @@ inclusion: always
 
 # GhostFleet product rules
 
-GhostFleet routes one verifiable Work Order across three resource pools: Model Pool (NVIDIA, Cloudflare, AMD), Agent entry points (Kiro, Codex, Claude Code via MCP), and Computer Pool (Simular Box, local worker, mock worker).
+GhostFleet routes one verifiable Work Order across three resource pools: Model Pool (NVIDIA, Cloudflare, AMD), Agent entry points (Kiro, Cursor, Codex, Claude Code via MCP), and Computer Pool (Simular Box, local worker, mock worker).
 
 ## Non-negotiable invariants
 - A model, an agent, or a worker never decides that a Work Order succeeded. Only the deterministic verifier can move a Work Order to `succeeded`. An LLM opinion is advisory evidence only.

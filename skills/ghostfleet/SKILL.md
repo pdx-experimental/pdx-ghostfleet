@@ -5,6 +5,10 @@ description: Hand a failing-test fix to GhostFleet, which routes it to free mode
 
 # Using GhostFleet from an agent
 
+Kiro, Cursor, Codex and Claude Code use the same four MCP tools described below. For Cursor
+configuration, see the README's agent setup section. Client tool permission does not authorize
+the patch; human approval remains in the pdx-local-ai Task Harness.
+
 GhostFleet is an MCP server. Use it when a repository on this machine has failing tests and the user
 wants the fix produced and checked using their configured provider quotas. Availability and cost
 depend on the provider and account; no perpetual free quota is promised.

@@ -51,7 +51,8 @@
 ## Deferred (accepted limitations, not engineering gates)
 - OS-level execution sandbox for verifier and baseline (currently: key-free subprocess, not sandboxed).
 - Immutable snapshot binding across submit/verify (currently: sequential `pack_repo` calls in a short demo window, no repo lock).
-- Native Codex tool-call mounting (SDK contract tests done; live app mounting not tested).
+- Native Cursor and Codex tool-call mounting for GhostFleet (SDK contract tests done for the
+  documented Kiro/Codex/Antigravity patterns; pdx-local-ai's earlier Cursor test is a separate scope).
 - AMD Token Lab / `local.worker` adapters (registry declarations exist; adapters absent; use `docs/ADDING_A_PROVIDER.md`).
 - Broader secret/PII scanning beyond current regex set.
 - Final full-chain live re-run on latest commit (live evidence is from commit `c2734d1`; engineering changes after that are validated via unit/integration tests only).

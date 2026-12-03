@@ -50,9 +50,10 @@ Demo scenario: fix a small Python repository with failing tests within a $1 budg
    `list_providers`, `get_quota`. These four are the current public MCP interface.
 2. `resume` is a **CLI command** (`ghostfleet resume --id <id>`), not an MCP tool. It is used by an
    operator after a crash, not by an agent session.
-3. The same Core SHALL be callable from Kiro and from Codex without code changes. SDK contract tests
+3. The same Core SHALL be callable from Kiro, Cursor, Codex and Claude Code without code changes. SDK contract tests
    (same argv/env as Codex config.toml) pass in the test suite. Native client tool-call mounting is
-   outside the current verified scope.
+   outside the current verified GhostFleet scope. Earlier Cursor tests of pdx-local-ai do not
+   establish a native Cursor-to-GhostFleet test.
 4. A `SKILL.md` SHALL describe usage for agents.
 
 ### R8. Dashboard

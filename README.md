@@ -6,7 +6,8 @@ GhostFleet connects AI agents running on your machine with remote model APIs and
 Its local coordination layer routes Work Orders, tracks budgets and quotas, requests human approval,
 and brings execution results back for independent verification and traceable evidence.
 
-- **Local agent entry points**: MCP clients submit and watch Work Orders through one local server.
+- **Local agent entry points**: Kiro, Cursor, Codex and Claude Code can connect as MCP clients to
+  submit and watch Work Orders through one local server.
   SDK tests cover Kiro, Codex and Antigravity configuration patterns; native client use is not
   established by those tests. A local agent client does not imply its model runs locally.
 - **Remote model pool**: NVIDIA Build and Cloudflare Workers AI adapters provide patch proposals
@@ -34,7 +35,7 @@ Local agent → GhostFleet MCP → remote model proposal → human approval
 | Who | What they may do |
 | --- | --- |
 | Model | Propose a patch; give an advisory review after the verdict |
-| Agent (Kiro, Codex, Claude Code) | Submit a Work Order; read its status |
+| Agent (Kiro, Cursor, Codex, Claude Code) | Submit a Work Order; read its status |
 | Human | Approve or reject the exact patch, in the pdx-local-ai Task Harness |
 | Computer | Apply and run the patch once; its report is advisory |
 | GhostFleet verifier | Re-run the tests in a key-free subprocess and measure the patch |
@@ -91,12 +92,32 @@ quotas and rate limits are managed by each provider and may change without notic
    After GhostFleet submits its report, inspect the parent task's actual state. The host may
    verify it as `succeeded` or require operator review (`needs_review`); submission alone is not success.
 
-## Use it from Kiro, Codex or Claude Code
+## Use it from Kiro, Cursor, Codex or Claude Code
 
 The MCP server exposes `submit_work_order`, `get_status`, `list_providers` and `get_quota`.
 It has no approval tool. In live mode every Work Order waits for a human.
 
 - Kiro: copy `examples/kiro-mcp.json` to `.kiro/settings/mcp.json`.
+- Cursor: merge the following entry into the project's `.cursor/mcp.json` or your user's
+  `~/.cursor/mcp.json`, preserving existing servers. Replace `<repo>` with the absolute checkout
+  path (use forward slashes in JSON). Start with the offline demo:
+  ```json
+  {
+    "mcpServers": {
+      "ghostfleet-offline": {
+        "type": "stdio",
+        "command": "<repo>/.venv/Scripts/python.exe",
+        "args": ["-m", "ghostfleet.mcp_server.server", "--offline", "--work-dir", "<repo>/.ghostfleet-offline"],
+        "env": {"PYTHONPATH": "<repo>/src"}
+      }
+    }
+  }
+  ```
+  For live operation, follow the Windows setup above, remove `--offline`, and use a separate
+  work directory. Tool permission in Cursor does not replace human patch approval.
+  Cursor configuration locations follow the [MCP documentation](https://cursor.com/docs/context/mcp).
+  Earlier native Cursor testing covered the pdx-local-ai dependency; it is not evidence of a
+  native Cursor-to-GhostFleet run. That full client path remains to be verified.
 - Codex (`~/.codex/config.toml`):
   ```toml
   [mcp_servers.ghostfleet]

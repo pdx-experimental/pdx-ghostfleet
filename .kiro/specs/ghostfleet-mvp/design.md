@@ -3,7 +3,7 @@
 
 ## Architecture
 ```
-Kiro / Codex / Claude Code
+Kiro / Cursor / Codex / Claude Code
         | MCP stdio
         v
  ghostfleet MCP server --> Planner (WorkOrder -> Engine workflow plan)
